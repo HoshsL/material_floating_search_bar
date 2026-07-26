@@ -505,13 +505,13 @@ class FloatingSearchAppBarState extends ImplicitlyAnimatedWidgetState<
     );
     return isAvailableSwipeBack
         ? _getBarWidget(bar)
-        : WillPopScope(
-            onWillPop: () async {
-              if (isOpen && !widget.alwaysOpened) {
-                isOpen = false;
-                return false;
+        : PopScope(
+            canPop: !(isOpen && !widget.alwaysOpened),
+            onPopInvokedWithResult: (bool didPop, Object? result) {
+              if (didPop) {
+                return;
               }
-              return true;
+              isOpen = false;
             },
             child: _getBarWidget(bar),
           );
@@ -573,8 +573,8 @@ class FloatingSearchAppBarState extends ImplicitlyAnimatedWidgetState<
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: <Color>[
-                backgroundColor.withOpacity(0.0),
-                backgroundColor.withOpacity(1.0),
+                backgroundColor.withValues(alpha: 0.0),
+                backgroundColor.withValues(alpha: 1.0),
               ],
             ),
           ),
@@ -687,7 +687,7 @@ class FloatingSearchAppBarState extends ImplicitlyAnimatedWidgetState<
   @override
   FloatingSearchAppBarStyle get newValue {
     final ThemeData theme = Theme.of(context);
-    final AppBarTheme appBar = theme.appBarTheme;
+    final AppBarThemeData appBar = theme.appBarTheme;
     final TextDirection direction = Directionality.of(context);
 
     return FloatingSearchAppBarStyle(

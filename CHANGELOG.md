@@ -1,3 +1,14 @@
+## 0.5.0
+
+### Breaking Changes
+
+* Minimum SDK bumped to Dart 3.4.0 / Flutter 3.22.0.
+
+### Changed
+
+* Replaced deprecated `WillPopScope` with `PopScope` and `onPopInvokedWithResult`.
+* Added required `devicePixelRatio` parameter to `FixedScrollMetrics`.
+
 ## 0.4.2
 
 * **Breaking** Replaced deprecated `ToolbarOptions` with `EditableTextContextMenuBuilder`

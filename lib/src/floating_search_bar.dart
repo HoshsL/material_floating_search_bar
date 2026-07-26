@@ -360,7 +360,7 @@ class FloatingSearchBar extends ImplicitlyAnimatedWidget {
   /// {@endtemplate}
   final bool autocorrect;
 
-  /// {@template floating_search_bar. contextMenuBuilder}
+  /// {@template floating_search_bar.contextMenuBuilder}
   /// The [EditableTextContextMenuBuilder] of the [TextField] of
   /// this `FloatingSearchBar`.
   /// {@endtemplate}
@@ -537,15 +537,6 @@ class FloatingSearchBarState extends ImplicitlyAnimatedWidgetState<
   void open() => isOpen = true;
   void close() => isOpen = false;
 
-  Future<bool> _onPop() async {
-    if (isOpen) {
-      close();
-      return false;
-    }
-
-    return true;
-  }
-
   void _onClosed() {
     _offset = 0.0;
 
@@ -609,8 +600,14 @@ class FloatingSearchBarState extends ImplicitlyAnimatedWidgetState<
     final SizedBox searchBar = SizedBox.expand(
       child: isAvailableSwipeBack
           ? _getSearchBarWidget()
-          : WillPopScope(
-              onWillPop: _onPop,
+          : PopScope(
+              canPop: !isOpen,
+              onPopInvokedWithResult: (bool didPop, Object? result) {
+                if (didPop) {
+                  return;
+                }
+                close();
+              },
               child: _getSearchBarWidget(),
             ),
     );
